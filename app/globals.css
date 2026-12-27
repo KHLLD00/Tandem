@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-violet: #7057e8;
+  --color-violet-deep: #5140b8;
+  --color-violet-light: #a99bff;
+  --color-violet-soft: #ede9ff;
+  --color-navy: #17162c;
+  --color-page: #f8f7fc;
+  --color-tint: #f2f0f8;
+  --color-ink: #202033;
+  --color-muted: #6b697e;
+  --color-line: #e9e6f0;
+  --color-ok: #0f7652;
+  --color-warn: #8a5608;
+  --font-heading: 'General Sans', var(--font-inter), var(--font-inter-ext), sans-serif;
+  --font-sans: var(--font-inter), var(--font-inter-ext), sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-page); color: var(--color-ink); }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+section[id] { scroll-margin-top: 4.5rem; }
+:focus-visible { outline: 3px solid var(--color-violet); outline-offset: 3px; }
+.dark-surface :focus-visible { outline-color: var(--color-violet-light); }
+
+@utility wrap { margin-inline: auto; width: 100%; max-width: 72rem; padding-inline: 1.25rem; }
+@utility btn {
+  display: inline-flex; min-height: 3rem; align-items: center; justify-content: center;
+  border-radius: 0.75rem; padding-inline: 1.5rem; font-weight: 600;
+  transition: background-color 0.15s, transform 0.15s;
+  &:active { transform: scale(0.98); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
